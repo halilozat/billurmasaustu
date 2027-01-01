@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070b17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- Dışarıya yalnızca tanıştırma sunucusuna (wss) bağlanılabilir; başka hiçbir adrese veri gidemez. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self' blob: wss:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>Billur Masaüstü</title>
+<link rel="stylesheet" href="stil.css">
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+</head>
+<body>
+<div id="zemin" aria-hidden="true"></div>
+
+<main id="kumanda" hidden>
+  <header>
+    <p id="durum" role="status" aria-live="polite"><i></i><span></span></p>
+    <button id="ayar-ac" type="button" class="yuvarlak" aria-label="Ayarlar">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v2.6M12 18.2v2.6M3.2 12h2.6M18.2 12h2.6M5.8 5.8l1.8 1.8M16.4 16.4l1.8 1.8M5.8 18.2l1.8-1.8M16.4 7.6l1.8-1.8"/></svg>
+    </button>
+  </header>
+
+  <section id="sahne" aria-label="Masaüstü. Yukarı kaydırınca bilgisayarda açılır, aşağı kaydırınca kapanır.">
+    <div id="yuva"><svg viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></svg><span>Bilgisayarda açık</span></div>
+    <div id="mini">
+      <div class="yedek"><b></b><u></u></div>
+      <img alt="" draggable="false" hidden>
+    </div>
+    <p id="ipucu"></p>
+  </section>
+
+  <nav id="dugmeler">
+    <button type="button" data-is="yercekimi" aria-pressed="false" hidden>
+      <svg viewBox="0 0 24 24"><path d="M12 3v10M8 9.5l4 4 4-4"/><path d="M4 20h16"/><path d="M6.2 16.6l3.2-.9M14.8 15.9l3 1.2"/></svg><span>Yerçekimi</span>
+    </button>
+    <button type="button" data-is="kara_delik" aria-pressed="false" hidden>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" class="dolu"/><path d="M12 3.4a8.6 8.6 0 0 1 8.6 8.6M12 20.6A8.6 8.6 0 0 1 3.4 12M17.8 12A5.8 5.8 0 0 1 12 17.8M6.2 12A5.8 5.8 0 0 1 12 6.2"/></svg><span>Kara delik</span>
+    </button>
+    <button type="button" data-is="topla" aria-pressed="false" hidden>
+      <svg viewBox="0 0 24 24"><path d="M12 3.5l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 16.4l8 4 8-4"/></svg><span>Topla</span>
+    </button>
+    <button type="button" id="gonder" hidden>
+      <svg viewBox="0 0 24 24"><path d="M12 15.5V4M7.6 8.2L12 3.8l4.4 4.4"/><path d="M4.5 14.5v4a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></svg><span>Dosya gönder</span>
+    </button>
+  </nav>
+  <input id="foto" type="file" multiple tabindex="-1" aria-hidden="true">
+</main>
+<div id="firlat"></div>
+
+<div id="ayarlar" hidden>
+  <div class="kagit" role="dialog" aria-modal="true" aria-label="Ayarlar">
+    <h2>Ayarlar</h2>
+    <label class="satir"><span><b>Kamera ve el hareketi</b><small id="kamera-not"></small></span><input id="kamera-sec" type="checkbox" role="switch"></label>
+    <video id="kamera" playsinline muted hidden></video>
+    <p class="not">Kamera görüntüsü telefondan çıkmaz. Bilgisayara yalnızca düğmeler, kaydırma, telefonun eğimi ve senin seçtiğin dosyalar gider.</p>
+    <button id="bitir" type="button" class="ikincil">Bağlantıyı bitir</button>
+    <button id="ayar-kapa" type="button">Tamam</button>
+  </div>
+</div>
+
+<main id="giris">
+  <img src="simge.svg" alt="" width="96" height="96">
+  <h1>Billur</h1>
+  <p id="aciklama"></p>
+</main>
+<noscript>Bu sayfa için tarayıcıda JavaScript açık olmalı.</noscript>
+<script type="module" src="js/ana.js"></script>
+</body>
+</html>
